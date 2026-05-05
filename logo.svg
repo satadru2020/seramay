@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" width="320" height="100" role="img" aria-label="SeraMay logo">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#C9A96E"/>
+      <stop offset="50%"  stop-color="#C2698A"/>
+      <stop offset="100%" stop-color="#A8C5A0"/>
+    </linearGradient>
+    <linearGradient id="emblemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#C9A96E"/>
+      <stop offset="100%" stop-color="#C2698A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Emblem circle -->
+  <circle cx="44" cy="50" r="38" fill="none" stroke="url(#emblemGrad)" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="44" cy="50" r="32" fill="none" stroke="url(#emblemGrad)" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- Decorative top petal / lotus element -->
+  <g transform="translate(44,50)" fill="url(#emblemGrad)">
+    <!-- 4 petals arranged around center -->
+    <ellipse cx="0"  cy="-18" rx="4"  ry="9"  opacity="0.7" transform="rotate(0)"/>
+    <ellipse cx="0"  cy="-18" rx="4"  ry="9"  opacity="0.5" transform="rotate(45)"/>
+    <ellipse cx="0"  cy="-18" rx="4"  ry="9"  opacity="0.5" transform="rotate(90)"/>
+    <ellipse cx="0"  cy="-18" rx="4"  ry="9"  opacity="0.5" transform="rotate(135)"/>
+    <ellipse cx="0"  cy="-18" rx="4"  ry="9"  opacity="0.5" transform="rotate(180)"/>
+    <ellipse cx="0"  cy="-18" rx="4"  ry="9"  opacity="0.5" transform="rotate(225)"/>
+    <ellipse cx="0"  cy="-18" rx="4"  ry="9"  opacity="0.5" transform="rotate(270)"/>
+    <ellipse cx="0"  cy="-18" rx="4"  ry="9"  opacity="0.5" transform="rotate(315)"/>
+    <!-- Centre dot -->
+    <circle cx="0" cy="0" r="4" fill="url(#emblemGrad)"/>
+  </g>
+
+  <!-- SM monogram text -->
+  <text
+    x="44" y="56"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="18"
+    font-weight="400"
+    letter-spacing="2"
+    fill="url(#emblemGrad)"
+    text-anchor="middle"
+    dominant-baseline="middle"
+  >SM</text>
+
+  <!-- Brand wordmark -->
+  <text
+    x="178" y="38"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="36"
+    font-weight="300"
+    letter-spacing="8"
+    fill="url(#brandGrad)"
+    text-anchor="middle"
+    dominant-baseline="middle"
+  >SeraMay</text>
+
+  <!-- Tagline -->
+  <text
+    x="178" y="68"
+    font-family="'Helvetica Neue', Arial, sans-serif"
+    font-size="8"
+    font-weight="400"
+    letter-spacing="4"
+    fill="#C9A96E"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    opacity="0.85"
+  >FASHION · WELLNESS · YOURS</text>
+
+  <!-- Thin decorative line under tagline -->
+  <line x1="108" y1="78" x2="248" y2="78" stroke="url(#brandGrad)" stroke-width="0.5" opacity="0.5"/>
+</svg>

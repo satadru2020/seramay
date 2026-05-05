@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SeraMay — Wellness &amp; Beauty, Coming Soon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold:     { DEFAULT:'#C9A06E', light:'#F5ECD7', mid:'#D4AA60', dark:'#9A7B3A', deep:'#7A5228' },
+            parchment:{ DEFAULT:'#EDE0C4', light:'#FAF6EE', warm:'#F5ECD7' },
+            walnut:   { DEFAULT:'#2C2318', mid:'#3D2B1F', light:'#7A5228' },
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond','Georgia','serif'],
+            sans:  ['Inter','system-ui','sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    :root{
+      --gold:     #C9A06E;
+      --gold-mid: #D4AA60;
+      --gold-dark:#9A7B3A;
+      --gold-deep:#7A5228;
+      --cream:    #FAF6EE;
+      --parch:    #F5ECD7;
+      --parch-mid:#EDE0C4;
+      --walnut:   #2C2318;
+      --walnut-m: #3D2B1F;
+      --body:     #4A3728;
+    }
+    html { scroll-behavior: smooth; }
+
+    /* ── Gradients ── */
+    .hero-bg {
+      background: linear-gradient(150deg,#FAF6EE 0%,#F5ECD7 45%,#EDE0C4 80%,#FAF6EE 100%);
+    }
+    .gradient-gold {
+      background: linear-gradient(135deg,#D4AA60,#C9A06E,#9A7B3A);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg,#D4AA60,#9A7B3A);
+      color:#FAF6EE;
+      transition: opacity .25s,box-shadow .25s;
+    }
+    .btn-gold:hover { opacity:.88; box-shadow:0 8px 28px rgba(201,160,110,.38); }
+    .btn-outline {
+      border:1.5px solid #C9A06E;
+      color:#9A7B3A;
+      background:transparent;
+      transition:background .25s,color .25s;
+    }
+    .btn-outline:hover { background:#F5ECD7; }
+
+    /* ── Divider ── */
+    .divider {
+      height:1px;
+      background:linear-gradient(90deg,transparent,#C9A06E,transparent);
+    }
+
+    /* ── Animations ── */
+    @keyframes floatY {
+      0%,100%{transform:translateY(0)}
+      50%    {transform:translateY(-10px)}
+    }
+    .float-logo { animation:floatY 4.5s ease-in-out infinite; }
+
+    @keyframes pulseGold {
+      0%,100%{box-shadow:0 0 0 0 rgba(201,160,110,.45)}
+      50%    {box-shadow:0 0 0 13px rgba(201,160,110,0)}
+    }
+    .pulse-dot { animation:pulseGold 2.6s ease-in-out infinite; }
+
+    @keyframes marquee {
+      0%  {transform:translateX(0)}
+      100%{transform:translateX(-50%)}
+    }
+    .marquee-track { animation:marquee 22s linear infinite; }
+    .marquee-track:hover { animation-play-state:paused; }
+
+    /* ── Card lift ── */
+    .lift {
+      transition:transform .3s ease,box-shadow .3s ease;
+    }
+    .lift:hover {
+      transform:translateY(-6px);
+      box-shadow:0 20px 42px rgba(44,35,24,.10);
+    }
+
+    /* ── Input ── */
+    .input-ring:focus {
+      outline:none;
+      box-shadow:0 0 0 3px rgba(201,160,110,.28);
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity:0;
+      transform:translateY(26px);
+      transition:opacity .75s ease,transform .75s ease;
+    }
+    .reveal.on { opacity:1; transform:translateY(0); }
+
+    /* ── Founder photo frame ── */
+    .founder-frame {
+      box-shadow:
+        0 0 0 3px #FAF6EE,
+        0 0 0 6px #C9A06E,
+        0 12px 40px rgba(44,35,24,.22);
+    }
+
+    /* ── Section accent line ── */
+    .section-tag {
+      font-size:.68rem;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color:#9A7B3A;
+      font-family:'Inter',sans-serif;
+      font-weight:500;
+    }
+
+    /* ── Mobile menu ── */
+    #mobile-menu {
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .4s ease, opacity .3s ease;
+      opacity:0;
+    }
+    #mobile-menu.open {
+      max-height:320px;
+      opacity:1;
+    }
+    .burger-bar { transition:transform .3s ease, opacity .3s ease; }
+
+    /* ── Stats bar number ── */
+    .stat-num {
+      font-family:'Cormorant Garamond',Georgia,serif;
+      font-size:2.4rem;
+      font-weight:300;
+      line-height:1;
+      background:linear-gradient(135deg,#D4AA60,#9A7B3A);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    /* ── Why card hover ── */
+    .why-card:hover .why-icon {
+      background:linear-gradient(135deg,#D4AA60,#9A7B3A) !important;
+    }
+    .why-card:hover .why-icon svg { stroke:#FAF6EE !important; }
+
+    /* ── Back to top ── */
+    #btt {
+      position:fixed;
+      bottom:2rem;
+      right:2rem;
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .3s ease, transform .3s ease;
+      z-index:40;
+      background:linear-gradient(135deg,#D4AA60,#9A7B3A);
+      box-shadow:0 4px 18px rgba(154,123,58,.38);
+    }
+    #btt.show { opacity:1; pointer-events:auto; }
+    #btt:hover { transform:translateY(-3px); }
+
+    /* ── Social icon ── */
+    .social-icon {
+      width:40px; height:40px;
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      transition:background .25s, transform .25s;
+      border:1.5px solid rgba(201,160,110,.35);
+    }
+    .social-icon:hover { background:rgba(201,160,110,.18); transform:translateY(-2px); }
+  </style>
+</head>
+
+<body class="font-sans antialiased" style="background:#FAF6EE;color:#4A3728;">
+
+<!-- ══════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════ -->
+<nav class="fixed top-0 inset-x-0 z-50 border-b" style="background:rgba(250,246,238,.80);backdrop-filter:blur(14px);border-color:#EDE0C4;">
+  <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+    <a href="#hero" aria-label="SeraMay">
+      <img src="seramay logo.png" alt="SeraMay — Wellness &amp; Beauty" class="h-11 w-auto object-contain drop-shadow-sm"/>
+    </a>
+
+    <div class="hidden md:flex gap-8 text-sm font-medium tracking-wide" style="color:#7A5228;">
+      <a href="#story"     class="hover:text-[#C9A06E] transition-colors">Our Story</a>
+      <a href="#how"       class="hover:text-[#C9A06E] transition-colors">How It Works</a>
+      <a href="#contact"   class="hover:text-[#C9A06E] transition-colors">Contact</a>
+    </div>
+
+    <a href="mailto:contactus@seramay.com"
+       class="hidden md:inline-flex items-center gap-2 btn-gold text-sm font-medium px-5 py-2 rounded-full shadow-sm">
+      Contact Us
+    </a>
+
+    <!-- Mobile burger -->
+    <button id="burger" onclick="toggleMenu()" class="md:hidden flex flex-col gap-1.5" aria-label="Menu" aria-expanded="false">
+      <span class="burger-bar block w-6 h-0.5 rounded" style="background:#D4AA60;"></span>
+      <span class="burger-bar block w-6 h-0.5 rounded" style="background:#C9A06E;"></span>
+      <span class="burger-bar block w-6 h-0.5 rounded" style="background:#9A7B3A;"></span>
+    </button>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+  <div id="mobile-menu" class="md:hidden px-6 pb-4" style="border-top:1px solid #EDE0C4;">
+    <nav class="flex flex-col gap-1 pt-3">
+      <a href="#story"     onclick="toggleMenu()" class="py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-[#F5ECD7] transition-colors" style="color:#7A5228;">Our Story</a>
+      <a href="#how"       onclick="toggleMenu()" class="py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-[#F5ECD7] transition-colors" style="color:#7A5228;">How It Works</a>
+      <a href="#subscribe" onclick="toggleMenu()" class="py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-[#F5ECD7] transition-colors" style="color:#7A5228;">Join Waitlist</a>
+      <a href="#contact"   onclick="toggleMenu()" class="py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-[#F5ECD7] transition-colors" style="color:#7A5228;">Contact</a>
+      <a href="mailto:contactus@seramay.com"
+         class="mt-2 btn-gold text-sm font-medium px-5 py-3 rounded-full text-center shadow-sm">
+        Contact Us
+      </a>
+    </nav>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════ -->
+<section id="hero" class="hero-bg min-h-screen flex flex-col items-center justify-center text-center px-6 pt-28 pb-20 relative overflow-hidden">
+
+  <!-- Decorative gold blobs -->
+  <div class="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full blur-3xl opacity-40 pointer-events-none" style="background:#F5ECD7;"></div>
+  <div class="absolute -bottom-32 -right-32 w-[500px] h-[500px] rounded-full blur-3xl opacity-40 pointer-events-none" style="background:#EDE0C4;"></div>
+  <div class="absolute top-1/3 right-8 w-56 h-56 rounded-full blur-2xl opacity-30 pointer-events-none" style="background:#D4AA60;"></div>
+
+  <!-- "Launching Soon" pill -->
+  <span class="inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase px-5 py-2 rounded-full mb-10 shadow-sm"
+        style="background:rgba(255,255,255,.80);border:1.5px solid rgba(201,160,110,.40);color:#9A7B3A;">
+    <span class="w-2 h-2 rounded-full pulse-dot inline-block" style="background:#C9A06E;"></span>
+    Launching Soon
+  </span>
+
+  <!-- LOGO — large hero -->
+  <div class="float-logo mb-8">
+    <img src="seramay logo.png" alt="SeraMay" class="w-56 md:w-80 mx-auto drop-shadow-xl"/>
+  </div>
+
+  <p class="font-serif italic text-xl md:text-2xl mb-8 tracking-wide" style="color:#9A7B3A;">
+    Fashion. Wellness. Yours — by design.
+  </p>
+
+  <!-- Brand story snippet -->
+  <p class="max-w-2xl font-sans text-base md:text-lg leading-relaxed mb-12" style="color:#7A5228;opacity:.80;">
+    Neha felt lost in a sea of generic fashion, never finding an outfit that truly reflected her spirit.
+    Then she discovered <strong style="color:#9A7B3A;">SeraMay</strong> — where she co-creates personalised apparel
+    and wellness essentials, and radiates confidence in a wardrobe uniquely hers.
+  </p>
+
+  <!-- CTA buttons -->
+  <div class="flex flex-col sm:flex-row gap-4 mb-16">
+    <a href="#subscribe" class="btn-gold font-medium px-9 py-3.5 rounded-full shadow-md text-sm">
+      Get Early Access
+    </a>
+    <a href="#story" class="btn-outline font-medium px-9 py-3.5 rounded-full text-sm">
+      Our Story
+    </a>
+  </div>
+
+  <!-- Countdown -->
+  <div class="rounded-2xl px-8 py-7 shadow-sm"
+       style="background:rgba(255,255,255,.65);backdrop-filter:blur(8px);border:1.5px solid rgba(201,160,110,.30);">
+    <p class="section-tag mb-5">Launch Countdown</p>
+    <div class="flex gap-6 md:gap-10 text-center">
+      <div>
+        <span id="days"  class="font-serif text-4xl md:text-5xl block" style="color:#9A7B3A;">00</span>
+        <span class="block mt-1" style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#7A5228;opacity:.5;">Days</span>
+      </div>
+      <span class="font-serif text-3xl self-start mt-1" style="color:#C9A06E;">:</span>
+      <div>
+        <span id="hours" class="font-serif text-4xl md:text-5xl block" style="color:#9A7B3A;">00</span>
+        <span class="block mt-1" style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#7A5228;opacity:.5;">Hours</span>
+      </div>
+      <span class="font-serif text-3xl self-start mt-1" style="color:#C9A06E;">:</span>
+      <div>
+        <span id="mins"  class="font-serif text-4xl md:text-5xl block" style="color:#9A7B3A;">00</span>
+        <span class="block mt-1" style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#7A5228;opacity:.5;">Mins</span>
+      </div>
+      <span class="font-serif text-3xl self-start mt-1" style="color:#C9A06E;">:</span>
+      <div>
+        <span id="secs"  class="font-serif text-4xl md:text-5xl block" style="color:#9A7B3A;">00</span>
+        <span class="block mt-1" style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#7A5228;opacity:.5;">Secs</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <a href="#table" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce" style="color:#C9A06E;">
+    <span style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;">Scroll</span>
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </a>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     MARQUEE STRIP
+══════════════════════════════════════════════════ -->
+<div class="overflow-hidden select-none py-3" style="background:linear-gradient(90deg,#2C2318,#3D2B1F,#2C2318);">
+  <div class="marquee-track whitespace-nowrap flex gap-14 text-sm font-medium tracking-widest uppercase" style="color:#C9A06E;">
+    <span>✦ Personalised Apparel</span><span>✦ Co-Create Your Look</span>
+    <span>✦ Sarees &amp; Accessories</span><span>✦ Home Décor</span>
+    <span>✦ Wellness Essentials</span><span>✦ Delivered to Your Door</span>
+    <span>✦ Personalised Apparel</span><span>✦ Co-Create Your Look</span>
+    <span>✦ Sarees &amp; Accessories</span><span>✦ Home Décor</span>
+    <span>✦ Wellness Essentials</span><span>✦ Delivered to Your Door</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     TRUST STATS BAR
+══════════════════════════════════════════════════ -->
+<div class="py-10 px-6" style="background:#FAF6EE;border-bottom:1.5px solid #EDE0C4;">
+  <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal">
+      <p class="stat-num">100%</p>
+      <p class="text-xs font-medium mt-1 tracking-wide" style="color:#7A5228;">Custom Made</p>
+    </div>
+    <div class="reveal">
+      <p class="stat-num">50+</p>
+      <p class="text-xs font-medium mt-1 tracking-wide" style="color:#7A5228;">Product Types</p>
+    </div>
+    <div class="reveal">
+      <p class="stat-num">Pan</p>
+      <p class="text-xs font-medium mt-1 tracking-wide" style="color:#7A5228;">India Delivery</p>
+    </div>
+    <div class="reveal">
+      <p class="stat-num">∞</p>
+      <p class="text-xs font-medium mt-1 tracking-wide" style="color:#7A5228;">Design Possibilities</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     DESIGNER TABLE — Hero Illustration
+══════════════════════════════════════════════════ -->
+<section id="table" class="relative overflow-hidden">
+  <img src="designer-table.svg" alt="SeraMay fabric designer workstation" class="w-full object-cover" style="max-height:580px;"/>
+  <!-- Overlay caption -->
+  <div class="absolute inset-0 flex flex-col items-center justify-end pb-10 pointer-events-none">
+    <div class="rounded-2xl px-8 py-5 text-center"
+         style="background:rgba(44,35,24,.55);backdrop-filter:blur(8px);">
+      <p class="font-serif italic text-xl md:text-2xl mb-1" style="color:#D4AA60;">
+        Where your vision becomes fabric
+      </p>
+      <p class="text-xs tracking-widest uppercase" style="color:#C9A06E;opacity:.75;">
+        SeraMay Design Studio
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     OUR STORY
+══════════════════════════════════════════════════ -->
+<section id="story" class="py-24 px-6" style="background:#FFFFFF;">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-16 reveal">
+      <p class="section-tag mb-3">The Founder</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-light" style="color:#2C2318;">Our Story</h2>
+      <div class="divider w-24 mx-auto mt-6"></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-14 items-start">
+
+      <!-- Founder card -->
+      <div class="rounded-3xl p-8 lift reveal" style="background:#FAF6EE;border:1.5px solid #EDE0C4;">
+
+        <!-- Photo -->
+        <div class="relative mb-8 w-48 h-60 rounded-2xl overflow-hidden founder-frame mx-auto md:mx-0">
+          <img id="founder-img"
+               src="founder.jpeg"
+               alt="Satadru Chakraborty — Founder, SeraMay"
+               class="w-full h-full object-cover object-top"/>
+          <!-- Fallback -->
+          <div id="founder-fb" class="hidden absolute inset-0 flex flex-col items-center justify-center"
+               style="background:linear-gradient(135deg,#D4AA60,#9A7B3A);">
+            <span style="font-family:Georgia,serif;font-size:3rem;color:#FAF6EE;font-weight:300;">SC</span>
+            <span style="font-size:.6rem;letter-spacing:.15em;color:rgba(250,246,238,.75);margin-top:4px;text-transform:uppercase;">Founder</span>
+          </div>
+        </div>
+
+        <!-- Gold accent bar -->
+        <div class="w-12 h-1 rounded-full mb-5" style="background:linear-gradient(90deg,#D4AA60,#9A7B3A);"></div>
+
+        <h3 class="font-serif text-2xl mb-1" style="color:#2C2318;">Satadru Chakraborty</h3>
+        <p class="text-sm tracking-wide mb-5" style="color:#9A7B3A;">Founder &amp; Student Entrepreneur</p>
+
+        <div class="flex flex-wrap gap-2 mb-6">
+          <span class="text-xs px-3 py-1 rounded-full font-medium" style="background:#F5ECD7;color:#9A7B3A;">Class 10</span>
+          <span class="text-xs px-3 py-1 rounded-full font-medium" style="background:#EDE0C4;color:#7A5228;">DPS Joka, South Calcutta</span>
+          <span class="text-xs px-3 py-1 rounded-full font-medium" style="background:#2C2318;color:#C9A06E;">Entrepreneur</span>
+        </div>
+
+        <p class="text-sm leading-relaxed" style="color:#4A3728;opacity:.80;">
+          I am Satadru Chakraborty, a student of Class 10 at Delhi Public School, Joka, South Calcutta.
+          Alongside my studies, I am an entrepreneur — building SeraMay to empower every woman to
+          express her truest self through fashion and wellness.
+        </p>
+      </div>
+
+      <!-- Brand narrative -->
+      <div class="reveal">
+        <blockquote class="font-serif text-xl md:text-2xl italic leading-relaxed mb-8 pl-6"
+                    style="color:#9A7B3A;border-left:4px solid #C9A06E;">
+          "She didn't find herself in the store.<br/>
+          So she built her own wardrobe — one design at a time."
+        </blockquote>
+        <p class="leading-relaxed mb-6" style="color:#4A3728;opacity:.75;">
+          SeraMay was born from a simple observation: millions of women — like Neha — walk through
+          crowded markets and scroll through endless catalogues, yet still feel unseen. Generic is the
+          norm, and authenticity is rare.
+        </p>
+        <p class="leading-relaxed mb-10" style="color:#4A3728;opacity:.75;">
+          We believe every woman deserves a wardrobe that whispers <em>her</em> name. SeraMay is the
+          bridge between imagination and reality — where she becomes the designer, and we handle the rest.
+        </p>
+        <!-- Logo mark in narrative -->
+        <div class="pt-8" style="border-top:1.5px solid #EDE0C4;">
+          <img src="seramay logo.png" alt="SeraMay" class="h-14 w-auto opacity-75"/>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════════════════ -->
+<section id="how" class="py-24 px-6" style="background:#FAF6EE;">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16 reveal">
+      <p class="section-tag mb-3">The Experience</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-light" style="color:#2C2318;">How It Works</h2>
+      <div class="divider w-24 mx-auto mt-6 mb-6"></div>
+      <p class="max-w-xl mx-auto" style="color:#7A5228;opacity:.75;">
+        From inspiration to doorstep — a seamless, joyful journey curated entirely for her.
+      </p>
+    </div>
+
+    <!-- 4 Steps -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+
+      <div class="rounded-2xl p-6 lift text-center reveal" style="background:#FFFFFF;border:1.5px solid #EDE0C4;">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4" style="background:#F5ECD7;">
+          <svg class="w-7 h-7" fill="none" stroke="#9A7B3A" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z"/>
+          </svg>
+        </div>
+        <span class="section-tag">Step 01</span>
+        <h3 class="font-serif text-lg mt-2 mb-2" style="color:#2C2318;">Choose &amp; Create</h3>
+        <p class="text-sm leading-relaxed" style="color:#7A5228;opacity:.75;">
+          Browse curated design inspirations or sketch your own look and share it with the community.
+        </p>
+      </div>
+
+      <div class="rounded-2xl p-6 lift text-center reveal" style="background:#FFFFFF;border:1.5px solid #EDE0C4;">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4" style="background:#EDE0C4;">
+          <svg class="w-7 h-7" fill="none" stroke="#9A7B3A" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/>
+          </svg>
+        </div>
+        <span class="section-tag">Step 02</span>
+        <h3 class="font-serif text-lg mt-2 mb-2" style="color:#2C2318;">Personalise</h3>
+        <p class="text-sm leading-relaxed" style="color:#7A5228;opacity:.75;">
+          We craft your bespoke item — T-shirts, handbags, sarees with accessories, mugs, or wellness products.
+        </p>
+      </div>
+
+      <div class="rounded-2xl p-6 lift text-center reveal" style="background:#FFFFFF;border:1.5px solid #EDE0C4;">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4" style="background:#F5ECD7;">
+          <svg class="w-7 h-7" fill="none" stroke="#9A7B3A" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/>
+          </svg>
+        </div>
+        <span class="section-tag">Step 03</span>
+        <h3 class="font-serif text-lg mt-2 mb-2" style="color:#2C2318;">Explore More</h3>
+        <p class="text-sm leading-relaxed" style="color:#7A5228;opacity:.75;">
+          Discover ethnic wear, modern cuts, home décor, and wellness must-haves — all in one place.
+        </p>
+      </div>
+
+      <div class="rounded-2xl p-6 lift text-center reveal" style="background:#FFFFFF;border:1.5px solid #EDE0C4;">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4" style="background:#EDE0C4;">
+          <svg class="w-7 h-7" fill="none" stroke="#9A7B3A" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+          </svg>
+        </div>
+        <span class="section-tag">Step 04</span>
+        <h3 class="font-serif text-lg mt-2 mb-2" style="color:#2C2318;">Delivered to You</h3>
+        <p class="text-sm leading-relaxed" style="color:#7A5228;opacity:.75;">
+          Your curated creation arrives at your doorstep, packaged with love and care.
+        </p>
+      </div>
+    </div>
+
+    <!-- Product categories -->
+    <div class="rounded-3xl p-8 md:p-12 reveal" style="background:#FFFFFF;border:1.5px solid #EDE0C4;">
+      <h3 class="font-serif text-2xl text-center mb-8" style="color:#2C2318;">What You Can Create</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+        <div class="group cursor-default">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl transition-colors" style="background:#F5ECD7;">👗</div>
+          <p class="text-xs font-medium" style="color:#7A5228;">Apparel</p>
+        </div>
+        <div class="group cursor-default">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl transition-colors" style="background:#EDE0C4;">👜</div>
+          <p class="text-xs font-medium" style="color:#7A5228;">Handbags</p>
+        </div>
+        <div class="group cursor-default">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl transition-colors" style="background:#F5ECD7;">🥻</div>
+          <p class="text-xs font-medium" style="color:#7A5228;">Sarees</p>
+        </div>
+        <div class="group cursor-default">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl transition-colors" style="background:#EDE0C4;">☕</div>
+          <p class="text-xs font-medium" style="color:#7A5228;">Mugs &amp; Gifts</p>
+        </div>
+        <div class="group cursor-default">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl transition-colors" style="background:#F5ECD7;">🏡</div>
+          <p class="text-xs font-medium" style="color:#7A5228;">Home Décor</p>
+        </div>
+        <div class="group cursor-default">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl transition-colors" style="background:#EDE0C4;">🌿</div>
+          <p class="text-xs font-medium" style="color:#7A5228;">Wellness</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     WHY SERAMAY
+══════════════════════════════════════════════════ -->
+<section class="py-24 px-6" style="background:#2C2318;">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16 reveal">
+      <p class="section-tag mb-3" style="color:#C9A06E;">Our Promise</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-light" style="color:#F5ECD7;">Why SeraMay?</h2>
+      <div class="divider w-24 mx-auto mt-6" style="background:linear-gradient(90deg,transparent,#C9A06E,transparent);"></div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="why-card rounded-2xl p-7 lift reveal" style="background:rgba(255,255,255,.05);border:1.5px solid rgba(201,160,110,.22);">
+        <div class="why-icon w-13 h-13 w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(201,160,110,.15);">
+          <svg class="w-7 h-7" fill="none" stroke="#C9A06E" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl mb-3" style="color:#F5ECD7;">Truly Personalised</h3>
+        <p class="text-sm leading-relaxed" style="color:#C9A06E;opacity:.75;">
+          Every product is made just for you — your name, your design, your story. No two SeraMay pieces are ever the same.
+        </p>
+      </div>
+
+      <div class="why-card rounded-2xl p-7 lift reveal" style="background:rgba(255,255,255,.05);border:1.5px solid rgba(201,160,110,.22);">
+        <div class="why-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(201,160,110,.15);">
+          <svg class="w-7 h-7" fill="none" stroke="#C9A06E" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl mb-3" style="color:#F5ECD7;">Premium Quality</h3>
+        <p class="text-sm leading-relaxed" style="color:#C9A06E;opacity:.75;">
+          We use only the finest fabrics — pure silk, organic cotton, and hand-stitched embroidery. Luxury that lasts.
+        </p>
+      </div>
+
+      <div class="why-card rounded-2xl p-7 lift reveal" style="background:rgba(255,255,255,.05);border:1.5px solid rgba(201,160,110,.22);">
+        <div class="why-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(201,160,110,.15);">
+          <svg class="w-7 h-7" fill="none" stroke="#C9A06E" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl mb-3" style="color:#F5ECD7;">All in One Platform</h3>
+        <p class="text-sm leading-relaxed" style="color:#C9A06E;opacity:.75;">
+          Apparel, sarees, accessories, home décor, mugs, bath robes, and wellness essentials — all customisable, all in one place.
+        </p>
+      </div>
+
+      <div class="why-card rounded-2xl p-7 lift reveal" style="background:rgba(255,255,255,.05);border:1.5px solid rgba(201,160,110,.22);">
+        <div class="why-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(201,160,110,.15);">
+          <svg class="w-7 h-7" fill="none" stroke="#C9A06E" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl mb-3" style="color:#F5ECD7;">Community Driven</h3>
+        <p class="text-sm leading-relaxed" style="color:#C9A06E;opacity:.75;">
+          Share your designs, get inspired by others, and be part of a growing sisterhood of women who celebrate their identity.
+        </p>
+      </div>
+
+      <div class="why-card rounded-2xl p-7 lift reveal" style="background:rgba(255,255,255,.05);border:1.5px solid rgba(201,160,110,.22);">
+        <div class="why-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(201,160,110,.15);">
+          <svg class="w-7 h-7" fill="none" stroke="#C9A06E" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl mb-3" style="color:#F5ECD7;">Doorstep Delivery</h3>
+        <p class="text-sm leading-relaxed" style="color:#C9A06E;opacity:.75;">
+          Pan-India delivery, securely packaged. Your personalised creation arrives safely — right at your doorstep.
+        </p>
+      </div>
+
+      <div class="why-card rounded-2xl p-7 lift reveal" style="background:rgba(201,160,110,.12);border:1.5px solid rgba(201,160,110,.40);">
+        <div class="why-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(201,160,110,.25);">
+          <svg class="w-7 h-7" fill="none" stroke="#D4AA60" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl mb-3" style="color:#D4AA60;">Made With Love</h3>
+        <p class="text-sm leading-relaxed" style="color:#C9A06E;opacity:.80;">
+          Behind every SeraMay creation is a team that genuinely cares — about quality, about you, and about the story you're telling the world.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     WAITLIST
+══════════════════════════════════════════════════ -->
+<section id="subscribe" class="py-24 px-6" style="background:linear-gradient(135deg,#F5ECD7 0%,#FAF6EE 50%,#EDE0C4 100%);">
+  <div class="max-w-2xl mx-auto text-center reveal">
+
+    <p class="section-tag mb-3">Be the First</p>
+    <h2 class="font-serif text-4xl md:text-5xl font-light mb-4" style="color:#2C2318;">Join the Waitlist</h2>
+    <p class="mb-10 leading-relaxed" style="color:#7A5228;opacity:.80;">
+      SeraMay is launching soon. Sign up now for early access, exclusive launch offers, and a community
+      that wears its own story.
+    </p>
+
+    <form id="signup-form" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto mb-6"
+          onsubmit="handleSignup(event)">
+      <input type="email" id="email-input" required
+             placeholder="Enter your email address"
+             class="input-ring flex-1 rounded-full px-6 py-3.5 text-sm"
+             style="background:#FFFFFF;border:1.5px solid rgba(201,160,110,.45);color:#4A3728;"/>
+      <button type="submit"
+              class="btn-gold font-medium px-8 py-3.5 rounded-full shadow-md whitespace-nowrap text-sm">
+        Notify Me
+      </button>
+    </form>
+
+    <div id="success-msg" class="hidden rounded-full px-6 py-3 text-sm font-medium max-w-xl mx-auto"
+         style="color:#7A5228;background:#EDE0C4;border:1px solid #C9A06E;">
+      ✓ You're on the list! We'll be in touch soon.
+    </div>
+
+    <p class="text-xs mt-4" style="color:#7A5228;opacity:.45;">No spam, ever. Unsubscribe any time.</p>
+
+    <!-- Social proof avatars -->
+    <div class="mt-10 flex items-center justify-center gap-3 flex-wrap text-sm" style="color:#7A5228;opacity:.55;">
+      <div class="flex -space-x-2">
+        <div class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-xs font-bold" style="background:#D4AA60;color:#FAF6EE;">A</div>
+        <div class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-xs font-bold" style="background:#C9A06E;color:#FAF6EE;">P</div>
+        <div class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-xs font-bold" style="background:#9A7B3A;color:#FAF6EE;">R</div>
+        <div class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-xs font-bold" style="background:#7A5228;color:#FAF6EE;">S</div>
+      </div>
+      <span>Join early supporters already signed up</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════════ -->
+<section id="contact" class="py-24 px-6" style="background:#FFFFFF;">
+  <div class="max-w-4xl mx-auto text-center">
+
+    <p class="section-tag mb-3 reveal">Get In Touch</p>
+    <h2 class="font-serif text-4xl md:text-5xl font-light mb-6 reveal" style="color:#2C2318;">
+      We'd Love to Hear From You
+    </h2>
+    <div class="divider w-24 mx-auto mb-8 reveal"></div>
+    <p class="max-w-xl mx-auto mb-12 leading-relaxed reveal" style="color:#7A5228;opacity:.75;">
+      Have a question, a partnership idea, or just want to share your vision?
+      Reach out — we are always delighted to connect.
+    </p>
+
+    <div class="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-12">
+
+      <a href="mailto:contactus@seramay.com"
+         class="group rounded-2xl p-6 lift text-center block reveal"
+         style="background:#FAF6EE;border:1.5px solid #EDE0C4;">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4 transition-colors"
+             style="background:#F5ECD7;">
+          <svg class="w-6 h-6" fill="none" stroke="#9A7B3A" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-lg mb-1" style="color:#2C2318;">Email Us</h3>
+        <p class="text-sm" style="color:#9A7B3A;">contactus@seramay.com</p>
+      </a>
+
+      <div class="rounded-2xl p-6 text-center reveal" style="background:#FAF6EE;border:1.5px solid #EDE0C4;">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style="background:#EDE0C4;">
+          <svg class="w-6 h-6" fill="none" stroke="#9A7B3A" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-lg mb-1" style="color:#2C2318;">Based In</h3>
+        <p class="text-sm" style="color:#9A7B3A;">Kolkata, West Bengal, India</p>
+      </div>
+    </div>
+
+    <!-- Big CTA button -->
+    <a href="mailto:contactus@seramay.com"
+       class="inline-flex items-center gap-3 btn-gold font-medium px-10 py-4 rounded-full shadow-lg text-base reveal">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
+      </svg>
+      Contact Us — contactus@seramay.com
+    </a>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer class="py-14 px-6" style="background:#1E1A14;color:#C9A06E;">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Top row: logo + nav + social -->
+    <div class="flex flex-col lg:flex-row items-center justify-between gap-10 mb-10">
+
+      <!-- Logo -->
+      <img src="seramay logo.png" alt="SeraMay"
+           class="h-16 w-auto object-contain flex-shrink-0"
+           style="filter:brightness(0) saturate(100%) invert(73%) sepia(30%) saturate(600%) hue-rotate(2deg) brightness(105%);opacity:.88;"/>
+
+      <!-- Nav links -->
+      <nav class="flex flex-wrap justify-center gap-6 text-sm" style="color:rgba(201,160,110,.60);">
+        <a href="#story"     class="hover:text-[#C9A06E] transition-colors">Our Story</a>
+        <a href="#how"       class="hover:text-[#C9A06E] transition-colors">How It Works</a>
+        <a href="#subscribe" class="hover:text-[#C9A06E] transition-colors">Waitlist</a>
+        <a href="#contact"   class="hover:text-[#C9A06E] transition-colors">Contact</a>
+      </nav>
+
+      <!-- Social icons -->
+      <div class="flex items-center gap-3">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon" style="color:rgba(201,160,110,.70);">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" class="social-icon" style="color:rgba(201,160,110,.70);">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <!-- WhatsApp -->
+        <a href="https://wa.me/91contactus" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-icon" style="color:rgba(201,160,110,.70);">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.532 5.854L.057 23.215a.75.75 0 0 0 .937.908l5.545-1.446A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.96 9.96 0 0 1-5.034-1.357l-.361-.214-3.741.976.999-3.648-.235-.375A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+          </svg>
+        </a>
+        <!-- Email -->
+        <a href="mailto:contactus@seramay.com" aria-label="Email" class="social-icon" style="color:rgba(201,160,110,.70);">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Contact email line -->
+    <p class="text-center text-sm mb-8" style="color:rgba(201,160,110,.45);">
+      contactus@seramay.com
+    </p>
+
+    <div class="divider mb-8" style="opacity:.15;"></div>
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs" style="color:rgba(201,160,110,.30);">
+      <p>&copy; 2026 SeraMay — Wellness &amp; Beauty. Founded by Satadru Chakraborty. All rights reserved.</p>
+      <p>Fashion &nbsp;·&nbsp; Wellness &nbsp;·&nbsp; Yours — by design.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════
+     BACK TO TOP BUTTON
+══════════════════════════════════════════════════ -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg class="w-5 h-5" fill="none" stroke="#FAF6EE" stroke-width="2.5" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/>
+  </svg>
+</button>
+
+<!-- ══════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════ -->
+<script>
+  // ── Mobile menu toggle ──
+  function toggleMenu() {
+    const menu   = document.getElementById('mobile-menu');
+    const burger = document.getElementById('burger');
+    const isOpen = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', isOpen);
+    const bars = burger.querySelectorAll('.burger-bar');
+    if (isOpen) {
+      bars[0].style.transform = 'translateY(8px) rotate(45deg)';
+      bars[1].style.opacity   = '0';
+      bars[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+    } else {
+      bars[0].style.transform = '';
+      bars[1].style.opacity   = '';
+      bars[2].style.transform = '';
+    }
+  }
+
+  // ── Back-to-top visibility ──
+  const btt = document.getElementById('btt');
+  window.addEventListener('scroll', () => {
+    btt.classList.toggle('show', window.scrollY > 400);
+  });
+
+  // ── Countdown — 1 Sep 2026 ──
+  const LAUNCH = new Date('2026-09-01T00:00:00');
+  function tick() {
+    const d = LAUNCH - Date.now();
+    if (d <= 0) { ['days','hours','mins','secs'].forEach(i => document.getElementById(i).textContent='00'); return; }
+    document.getElementById('days').textContent  = String(Math.floor(d/86400000)).padStart(2,'0');
+    document.getElementById('hours').textContent = String(Math.floor((d%86400000)/3600000)).padStart(2,'0');
+    document.getElementById('mins').textContent  = String(Math.floor((d%3600000)/60000)).padStart(2,'0');
+    document.getElementById('secs').textContent  = String(Math.floor((d%60000)/1000)).padStart(2,'0');
+  }
+  tick(); setInterval(tick,1000);
+
+  // ── Founder photo fallback ──
+  document.getElementById('founder-img').onerror = function(){
+    this.style.display='none';
+    document.getElementById('founder-fb').classList.remove('hidden');
+  };
+
+  // ── Email signup ──
+  function handleSignup(e){
+    e.preventDefault();
+    const email = document.getElementById('email-input').value.trim();
+    if(!email) return;
+    console.log('Signup:', email);
+    document.getElementById('signup-form').style.display='none';
+    document.getElementById('success-msg').classList.remove('hidden');
+  }
+
+  // ── Scroll reveal ──
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('on'); });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>

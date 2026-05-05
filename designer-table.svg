@@ -1,0 +1,600 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 680" width="1400" height="680"
+     role="img" aria-label="SeraMay personalised products flat-lay">
+<defs>
+
+  <!-- ═══ WOOD TABLE ═══ -->
+  <linearGradient id="woodBase" x1="0" y1="0" x2="1" y2="0.25" gradientUnits="objectBoundingBox">
+    <stop offset="0%"   stop-color="#5E3A18"/>
+    <stop offset="28%"  stop-color="#7A5228"/>
+    <stop offset="55%"  stop-color="#8B6336"/>
+    <stop offset="82%"  stop-color="#7A5228"/>
+    <stop offset="100%" stop-color="#5E3A18"/>
+  </linearGradient>
+  <pattern id="wood" x="0" y="0" width="380" height="680" patternUnits="userSpaceOnUse">
+    <rect width="380" height="680" fill="url(#woodBase)"/>
+    <path d="M0 55  Q190 60, 380 54"  stroke="#4E2E10" stroke-width="0.9" fill="none" opacity="0.22"/>
+    <path d="M0 120 Q190 126,380 119" stroke="#9A7040" stroke-width="0.5" fill="none" opacity="0.14"/>
+    <path d="M0 195 Q190 198,380 193" stroke="#4E2E10" stroke-width="1.1" fill="none" opacity="0.20"/>
+    <path d="M0 270 Q190 274,380 268" stroke="#9A7040" stroke-width="0.6" fill="none" opacity="0.14"/>
+    <path d="M0 345 Q190 349,380 343" stroke="#4E2E10" stroke-width="0.9" fill="none" opacity="0.20"/>
+    <path d="M0 420 Q190 424,380 418" stroke="#9A7040" stroke-width="0.5" fill="none" opacity="0.14"/>
+    <path d="M0 495 Q190 498,380 493" stroke="#4E2E10" stroke-width="1.0" fill="none" opacity="0.20"/>
+    <path d="M0 570 Q190 574,380 568" stroke="#9A7040" stroke-width="0.6" fill="none" opacity="0.14"/>
+    <path d="M0 640 Q190 644,380 638" stroke="#4E2E10" stroke-width="0.8" fill="none" opacity="0.18"/>
+    <line x1="30"  y1="0" x2="32"  y2="680" stroke="#4E2E10" stroke-width="0.7" opacity="0.12"/>
+    <line x1="88"  y1="0" x2="90"  y2="680" stroke="#9A7040" stroke-width="0.4" opacity="0.09"/>
+    <line x1="155" y1="0" x2="153" y2="680" stroke="#4E2E10" stroke-width="0.9" opacity="0.15"/>
+    <line x1="220" y1="0" x2="222" y2="680" stroke="#9A7040" stroke-width="0.4" opacity="0.09"/>
+    <line x1="290" y1="0" x2="292" y2="680" stroke="#4E2E10" stroke-width="0.7" opacity="0.12"/>
+    <line x1="345" y1="0" x2="347" y2="680" stroke="#9A7040" stroke-width="0.3" opacity="0.09"/>
+  </pattern>
+
+  <!-- ═══ FABRIC TEXTURES ═══ -->
+  <pattern id="cottonWhite" x="0" y="0" width="9" height="9" patternUnits="userSpaceOnUse">
+    <rect width="9" height="9" fill="#FEFCF8"/>
+    <line x1="0" y1="3" x2="9" y2="3" stroke="#EEEAe4" stroke-width="0.5" opacity="0.55"/>
+    <line x1="0" y1="6" x2="9" y2="6" stroke="#EEEAe4" stroke-width="0.5" opacity="0.55"/>
+    <line x1="3" y1="0" x2="3" y2="9" stroke="#EEEAe4" stroke-width="0.5" opacity="0.55"/>
+    <line x1="6" y1="0" x2="6" y2="9" stroke="#EEEAe4" stroke-width="0.5" opacity="0.55"/>
+  </pattern>
+  <pattern id="cottonCream" x="0" y="0" width="9" height="9" patternUnits="userSpaceOnUse">
+    <rect width="9" height="9" fill="#F5ECD7"/>
+    <line x1="0" y1="3" x2="9" y2="3" stroke="#EDE0C4" stroke-width="0.5" opacity="0.50"/>
+    <line x1="0" y1="6" x2="9" y2="6" stroke="#EDE0C4" stroke-width="0.5" opacity="0.50"/>
+    <line x1="3" y1="0" x2="3" y2="9" stroke="#EDE0C4" stroke-width="0.5" opacity="0.50"/>
+    <line x1="6" y1="0" x2="6" y2="9" stroke="#EDE0C4" stroke-width="0.5" opacity="0.50"/>
+  </pattern>
+  <pattern id="terrycloth" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse">
+    <rect width="7" height="7" fill="#FEFCF8"/>
+    <circle cx="1.8" cy="1.8" r="1.1" fill="#EEEAE2" opacity="0.55"/>
+    <circle cx="5.2" cy="5.2" r="1.1" fill="#EEEAE2" opacity="0.55"/>
+    <circle cx="5.2" cy="1.8" r="0.8" fill="#E6E2DA" opacity="0.40"/>
+    <circle cx="1.8" cy="5.2" r="0.8" fill="#E6E2DA" opacity="0.40"/>
+  </pattern>
+  <pattern id="sareeBody" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+    <rect width="20" height="20" fill="#F8F0E2"/>
+    <line x1="0" y1="5"  x2="20" y2="5"  stroke="#E8CA82" stroke-width="0.6" opacity="0.30"/>
+    <line x1="0" y1="10" x2="20" y2="10" stroke="#C9A06E" stroke-width="0.4" opacity="0.20"/>
+    <line x1="0" y1="15" x2="20" y2="15" stroke="#E8CA82" stroke-width="0.6" opacity="0.30"/>
+    <line x1="5"  y1="0" x2="5"  y2="20" stroke="#E8CA82" stroke-width="0.6" opacity="0.30"/>
+    <line x1="10" y1="0" x2="10" y2="20" stroke="#C9A06E" stroke-width="0.4" opacity="0.20"/>
+    <line x1="15" y1="0" x2="15" y2="20" stroke="#E8CA82" stroke-width="0.6" opacity="0.30"/>
+  </pattern>
+
+  <!-- ═══ GRADIENTS ═══ -->
+  <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%"   stop-color="#E2C07A"/>
+    <stop offset="45%"  stop-color="#C9A06E"/>
+    <stop offset="100%" stop-color="#9A7B3A"/>
+  </linearGradient>
+  <linearGradient id="sareeBorderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%"   stop-color="#9A7B3A"/>
+    <stop offset="30%"  stop-color="#D4AA60"/>
+    <stop offset="60%"  stop-color="#E8CA82"/>
+    <stop offset="100%" stop-color="#9A7B3A"/>
+  </linearGradient>
+  <linearGradient id="ceramicGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%"   stop-color="#DED8D0"/>
+    <stop offset="18%"  stop-color="#FEFCF8"/>
+    <stop offset="78%"  stop-color="#F5F2EC"/>
+    <stop offset="100%" stop-color="#D4CEC8"/>
+  </linearGradient>
+  <linearGradient id="ceramicCream" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%"   stop-color="#D8CEB8"/>
+    <stop offset="20%"  stop-color="#F5ECD7"/>
+    <stop offset="80%"  stop-color="#EDE0C4"/>
+    <stop offset="100%" stop-color="#C8BE9A"/>
+  </linearGradient>
+  <linearGradient id="handleGold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%"   stop-color="#D4AA60"/>
+    <stop offset="100%" stop-color="#9A7B3A"/>
+  </linearGradient>
+  <radialGradient id="mugShine" cx="25%" cy="25%" r="65%">
+    <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="transparent"/>
+  </radialGradient>
+  <radialGradient id="bangleSheen" cx="35%" cy="25%" r="70%">
+    <stop offset="0%"   stop-color="#E8CA82"/>
+    <stop offset="55%"  stop-color="#C9A06E"/>
+    <stop offset="100%" stop-color="#7A5228"/>
+  </radialGradient>
+  <radialGradient id="lampGlow" cx="14%" cy="7%" r="58%">
+    <stop offset="0%"   stop-color="#F5C870" stop-opacity="0.28"/>
+    <stop offset="55%"  stop-color="#D4A060" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="transparent"/>
+  </radialGradient>
+  <radialGradient id="vignette" cx="50%" cy="50%" r="72%">
+    <stop offset="42%"  stop-color="transparent"/>
+    <stop offset="100%" stop-color="#1A0902" stop-opacity="0.62"/>
+  </radialGradient>
+
+  <!-- ═══ SHADOW FILTERS ═══ -->
+  <filter id="shadow" x="-12%" y="-12%" width="130%" height="140%">
+    <feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#1A0902" flood-opacity="0.30"/>
+  </filter>
+  <filter id="medShadow" x="-10%" y="-8%" width="126%" height="130%">
+    <feDropShadow dx="2" dy="5" stdDeviation="9"  flood-color="#1A0902" flood-opacity="0.20"/>
+  </filter>
+  <filter id="lightShadow" x="-8%" y="-6%" width="122%" height="125%">
+    <feDropShadow dx="1" dy="3" stdDeviation="5"  flood-color="#1A0902" flood-opacity="0.14"/>
+  </filter>
+</defs>
+
+<!-- ══════════════════════════════════════════
+     WOOD TABLE SURFACE
+══════════════════════════════════════════ -->
+<rect width="1400" height="680" fill="url(#wood)"/>
+<rect width="1400" height="680" fill="url(#lampGlow)"/>
+
+<!-- ══════════════════════════════════════════
+     TISSUE PAPER (luxury gifting feel, under items)
+══════════════════════════════════════════ -->
+<g opacity="0.60" filter="url(#lightShadow)">
+  <path d="M25 55 Q120 44,280 50 Q370 54,410 46 L420 320 Q340 330,220 324 Q120 318,18 327 Z"
+        fill="#FEFCF8" opacity="0.50"/>
+  <path d="M40 80  Q160 73,280 79" stroke="#EEEAE4" stroke-width="0.8" fill="none"/>
+  <path d="M30 130 Q140 124,270 130" stroke="#EEEAE4" stroke-width="0.6" fill="none"/>
+  <path d="M35 180 Q150 175,265 180" stroke="#EEEAE4" stroke-width="0.5" fill="none"/>
+</g>
+
+<!-- ══════════════════════════════════════════
+     T-SHIRTS  (top-left zone)
+══════════════════════════════════════════ -->
+
+<!-- T-Shirt 1 — CREAM, bottom of stack, rotated left, SeraMay floral print -->
+<g transform="rotate(-8, 215, 190)" filter="url(#shadow)">
+  <!-- Shirt shape: body + sleeves -->
+  <path d="M108 8 L62 -28 L4 -4 L32 14 L32 222 Q32 238,50 238 L330 238 Q348 238,348 222 L348 14 L376 -4 L318 -28 L272 8 Q248 -14,210 -16 Q172 -14,148 8 Q128 -16,108 8Z"
+        fill="url(#cottonCream)"/>
+  <!-- Sleeve shading -->
+  <path d="M62-28 L4-4 L32 14 L55 4Z"   fill="#EDE0C4" opacity="0.45"/>
+  <path d="M318-28 L376-4 L348 14 L325 4Z" fill="#EDE0C4" opacity="0.45"/>
+  <!-- Collar rib -->
+  <path d="M153 8 Q210-16,267 8" fill="none" stroke="#D4C8A8" stroke-width="4"/>
+  <path d="M157 14 Q210-8,263 14"  fill="none" stroke="#EDE0C4" stroke-width="1.5" opacity="0.5"/>
+  <!-- PRINT: SeraMay floral motif (gold, centred on chest) -->
+  <g transform="translate(145,52)" fill="none" stroke="#C9A06E" stroke-width="1.4" opacity="0.72">
+    <circle cx="65" cy="88" r="54"/>
+    <circle cx="65" cy="88" r="34"/>
+    <!-- 8 petals rotating around centre -->
+    <ellipse cx="65" cy="30" rx="12" ry="24" fill="#C9A06E" fill-opacity="0.14" transform="rotate(0,65,88)"/>
+    <ellipse cx="65" cy="30" rx="12" ry="24" fill="#C9A06E" fill-opacity="0.10" transform="rotate(45,65,88)"/>
+    <ellipse cx="65" cy="30" rx="12" ry="24" fill="#C9A06E" fill-opacity="0.14" transform="rotate(90,65,88)"/>
+    <ellipse cx="65" cy="30" rx="12" ry="24" fill="#C9A06E" fill-opacity="0.10" transform="rotate(135,65,88)"/>
+    <ellipse cx="65" cy="30" rx="12" ry="24" fill="#C9A06E" fill-opacity="0.14" transform="rotate(180,65,88)"/>
+    <ellipse cx="65" cy="30" rx="12" ry="24" fill="#C9A06E" fill-opacity="0.10" transform="rotate(225,65,88)"/>
+    <ellipse cx="65" cy="30" rx="12" ry="24" fill="#C9A06E" fill-opacity="0.14" transform="rotate(270,65,88)"/>
+    <ellipse cx="65" cy="30" rx="12" ry="24" fill="#C9A06E" fill-opacity="0.10" transform="rotate(315,65,88)"/>
+    <circle cx="65" cy="88" r="11" fill="#C9A06E" fill-opacity="0.22"/>
+    <!-- Leaf sprigs -->
+    <path d="M28 145 Q47 134,65 128 Q83 134,102 145" stroke="#9A7B3A" stroke-width="1.2" fill="none"/>
+    <ellipse cx="36" cy="141" rx="9" ry="4" fill="#9A7B3A" fill-opacity="0.18" transform="rotate(-35,36,141)"/>
+    <ellipse cx="94" cy="141" rx="9" ry="4" fill="#9A7B3A" fill-opacity="0.18" transform="rotate(35,94,141)"/>
+  </g>
+  <!-- Brand label tag (bottom-right hem) -->
+  <g transform="translate(300,214)">
+    <rect x="0" y="0" width="50" height="26" rx="3" fill="#FDFAF3" stroke="#C9A06E" stroke-width="0.8"/>
+    <text x="25" y="11" font-family="Georgia,serif" font-size="6.5" fill="#9A7B3A" text-anchor="middle">SeraMay</text>
+    <text x="25" y="21" font-family="Arial,sans-serif" font-size="5.5" fill="#C9A06E" text-anchor="middle">100% Cotton</text>
+  </g>
+</g>
+
+<!-- T-Shirt 2 — WHITE, top of stack, slight right rotation, personalised "Priya" name print -->
+<g transform="rotate(-2, 208, 174)" filter="url(#medShadow)">
+  <path d="M100 2 L54 -34 L-4 -10 L24 8 L24 214 Q24 230,42 230 L322 230 Q340 230,340 214 L340 8 L368 -10 L310 -34 L264 2 Q240 -20,202 -22 Q164 -20,140 2 Q120 -20,100 2Z"
+        fill="url(#cottonWhite)"/>
+  <!-- Sleeve shade -->
+  <path d="M54-34 L-4-10 L24 8 L47-2Z"   fill="#EEEAE4" opacity="0.50"/>
+  <path d="M310-34 L368-10 L340 8 L317-2Z" fill="#EEEAE4" opacity="0.50"/>
+  <!-- Collar -->
+  <path d="M145 2 Q202-22,259 2" fill="none" stroke="#E2DEDC" stroke-width="4.5"/>
+  <path d="M149 9 Q202-14,255 9" fill="none" stroke="#EEEAE4" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- ★ PERSONALISED NAME "Priya" — elegant gold script -->
+  <text x="182" y="94"
+        font-family="Georgia,serif" font-size="28"
+        fill="#C9A06E" text-anchor="middle" font-style="italic" opacity="0.88">Priya</text>
+  <!-- Small heart below name -->
+  <path d="M182 105 m-10 4 C-10 1,0-3,0 4 0-3,10 1,10 4 0 10,-10 16,-10 4Z"
+        transform="translate(182,105) scale(0.6)" fill="#C9A06E" opacity="0.60"/>
+
+  <!-- Gold floral wreath around name -->
+  <g transform="translate(102,48)" fill="none" stroke="#9A7B3A" stroke-width="1" opacity="0.50">
+    <!-- Left branch -->
+    <path d="M0 70 Q20 55,40 42 Q60 28,80 18"/>
+    <ellipse cx="18" cy="60" rx="10" ry="4.5" fill="#C9A06E" fill-opacity="0.16" transform="rotate(-32,18,60)"/>
+    <ellipse cx="40" cy="44" rx="9"  ry="4"   fill="#C9A06E" fill-opacity="0.14" transform="rotate(-45,40,44)"/>
+    <ellipse cx="62" cy="28" rx="8"  ry="3.5" fill="#C9A06E" fill-opacity="0.12" transform="rotate(-52,62,28)"/>
+    <!-- Right branch (mirror) -->
+    <path d="M160 70 Q140 55,120 42 Q100 28,80 18"/>
+    <ellipse cx="142" cy="60" rx="10" ry="4.5" fill="#C9A06E" fill-opacity="0.16" transform="rotate(32,142,60)"/>
+    <ellipse cx="120" cy="44" rx="9"  ry="4"   fill="#C9A06E" fill-opacity="0.14" transform="rotate(45,120,44)"/>
+    <ellipse cx="98"  cy="28" rx="8"  ry="3.5" fill="#C9A06E" fill-opacity="0.12" transform="rotate(52,98,28)"/>
+    <!-- Top berries -->
+    <circle cx="80" cy="13" r="4" fill="#C9A06E" fill-opacity="0.50" stroke="none"/>
+    <circle cx="68" cy="8"  r="2.5" fill="#D4AA60" fill-opacity="0.40" stroke="none"/>
+    <circle cx="92" cy="8"  r="2.5" fill="#D4AA60" fill-opacity="0.40" stroke="none"/>
+  </g>
+
+  <!-- SeraMay logo text at hem -->
+  <text x="182" y="208" font-family="Georgia,serif" font-size="8"
+        fill="#C9A06E" text-anchor="middle" opacity="0.52" letter-spacing="3">SERAMAY</text>
+  <!-- Label tag -->
+  <g transform="translate(290,207)">
+    <rect x="0" y="0" width="50" height="27" rx="3" fill="#FDFAF3" stroke="#C9A06E" stroke-width="0.8"/>
+    <text x="25" y="11" font-family="Georgia,serif" font-size="6.5" fill="#9A7B3A" text-anchor="middle">SeraMay</text>
+    <text x="25" y="22" font-family="Arial,sans-serif" font-size="5.5" fill="#7A5228" text-anchor="middle">Personalised</text>
+  </g>
+</g>
+
+<!-- Gift tag hanging off shirts -->
+<g transform="rotate(18, 48, 318)" filter="url(#lightShadow)">
+  <line x1="48" y1="286" x2="48" y2="306" stroke="#C9A06E" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <circle cx="48" cy="284" r="3" fill="none" stroke="#C9A06E" stroke-width="0.9"/>
+  <rect x="14" y="306" width="68" height="44" rx="5" fill="#FDFAF3" stroke="#C9A06E" stroke-width="0.9"/>
+  <text x="48" y="320" font-family="Georgia,serif"    font-size="7.5" fill="#9A7B3A" text-anchor="middle" font-style="italic">With Love,</text>
+  <text x="48" y="333" font-family="Georgia,serif"    font-size="8.5" fill="#C9A06E" text-anchor="middle">SeraMay</text>
+  <text x="48" y="344" font-family="Arial,sans-serif" font-size="5.5" fill="#7A5228" text-anchor="middle" opacity="0.65">✦ Personalised ✦</text>
+</g>
+
+<!-- ══════════════════════════════════════════
+     SAREE + ACCESSORIES  (top-right zone)
+══════════════════════════════════════════ -->
+<g transform="translate(758, 14)" filter="url(#shadow)">
+  <!-- Saree body — cream silk with gold weave -->
+  <path d="M0 28 Q100 16,240 20 Q380 24,530 18 L610 18 L614 228 Q520 234,400 228 Q260 222,140 226 Q70 229,0 224 Z"
+        fill="url(#sareeBody)"/>
+  <!-- Silk sheen lines (horizontal) -->
+  <path d="M12 38 Q180 30,360 34 Q490 36,600 30" stroke="#E8CA82" stroke-width="1.4" fill="none" opacity="0.38"/>
+  <path d="M8  80 Q170 74,340 78 Q470 80,602 74" stroke="#F5F0E8" stroke-width="1.0" fill="none" opacity="0.28"/>
+  <path d="M5 125 Q160 120,330 123 Q460 125,604 120" stroke="#E8CA82" stroke-width="0.9" fill="none" opacity="0.28"/>
+  <path d="M6 170 Q155 165,320 168 Q455 170,605 165" stroke="#F5F0E8" stroke-width="0.8" fill="none" opacity="0.22"/>
+
+  <!-- ── TOP BORDER (pallu gold band) ── -->
+  <rect x="0" y="14" width="614" height="22" fill="url(#sareeBorderGrad)" opacity="0.90"/>
+  <!-- Border diamond motif -->
+  <g fill="#FAF6EE" fill-opacity="0.30" stroke="none">
+    <polygon points="12,25  22,19 32,25 22,31"/><polygon points="45,25  55,19 65,25 55,31"/>
+    <polygon points="78,25  88,19 98,25 88,31"/><polygon points="111,25 121,19 131,25 121,31"/>
+    <polygon points="144,25 154,19 164,25 154,31"/><polygon points="177,25 187,19 197,25 187,31"/>
+    <polygon points="210,25 220,19 230,25 220,31"/><polygon points="243,25 253,19 263,25 253,31"/>
+    <polygon points="276,25 286,19 296,25 286,31"/><polygon points="309,25 319,19 329,25 319,31"/>
+    <polygon points="342,25 352,19 362,25 352,31"/><polygon points="375,25 385,19 395,25 385,31"/>
+    <polygon points="408,25 418,19 428,25 418,31"/><polygon points="441,25 451,19 461,25 451,31"/>
+    <polygon points="474,25 484,19 494,25 484,31"/><polygon points="507,25 517,19 527,25 517,31"/>
+    <polygon points="540,25 550,19 560,25 550,31"/><polygon points="573,25 583,19 593,25 583,31"/>
+  </g>
+  <!-- Top border inner line -->
+  <line x1="0" y1="14" x2="614" y2="14" stroke="#E8CA82" stroke-width="1" opacity="0.60"/>
+  <line x1="0" y1="36" x2="614" y2="36" stroke="#9A7B3A" stroke-width="0.8" opacity="0.50"/>
+
+  <!-- ── BOTTOM BORDER ── -->
+  <rect x="0" y="205" width="614" height="20" fill="url(#sareeBorderGrad)" opacity="0.85"/>
+  <g fill="#FAF6EE" fill-opacity="0.30" stroke="none">
+    <polygon points="12,215  22,209 32,215 22,221"/><polygon points="55,215  65,209 75,215 65,221"/>
+    <polygon points="98,215 108,209 118,215 108,221"/><polygon points="141,215 151,209 161,215 151,221"/>
+    <polygon points="184,215 194,209 204,215 194,221"/><polygon points="227,215 237,209 247,215 237,221"/>
+    <polygon points="270,215 280,209 290,215 280,221"/><polygon points="313,215 323,209 333,215 323,221"/>
+    <polygon points="356,215 366,209 376,215 366,221"/><polygon points="399,215 409,209 419,215 409,221"/>
+    <polygon points="442,215 452,209 462,215 452,221"/><polygon points="485,215 495,209 505,215 495,221"/>
+    <polygon points="528,215 538,209 548,215 538,221"/><polygon points="571,215 581,209 591,215 581,221"/>
+  </g>
+  <line x1="0" y1="225" x2="614" y2="225" stroke="#9A7B3A" stroke-width="0.8" opacity="0.50"/>
+
+  <!-- ── CENTRAL FLORAL MOTIF on saree ── -->
+  <g transform="translate(254,62)" fill="none" stroke="#C9A06E" stroke-width="1.3" opacity="0.48">
+    <circle cx="58" cy="72" r="52"/>
+    <circle cx="58" cy="72" r="30"/>
+    <ellipse cx="58" cy="16" rx="13" ry="24" fill="#C9A06E" fill-opacity="0.12" transform="rotate(0,58,72)"/>
+    <ellipse cx="58" cy="16" rx="13" ry="24" fill="#C9A06E" fill-opacity="0.09" transform="rotate(60,58,72)"/>
+    <ellipse cx="58" cy="16" rx="13" ry="24" fill="#C9A06E" fill-opacity="0.12" transform="rotate(120,58,72)"/>
+    <ellipse cx="58" cy="16" rx="13" ry="24" fill="#C9A06E" fill-opacity="0.09" transform="rotate(180,58,72)"/>
+    <ellipse cx="58" cy="16" rx="13" ry="24" fill="#C9A06E" fill-opacity="0.12" transform="rotate(240,58,72)"/>
+    <ellipse cx="58" cy="16" rx="13" ry="24" fill="#C9A06E" fill-opacity="0.09" transform="rotate(300,58,72)"/>
+    <circle cx="58" cy="72" r="10" fill="#C9A06E" fill-opacity="0.22"/>
+    <!-- Tiny dots ring -->
+    <circle cx="58" cy="38" r="2.5" fill="#C9A06E" fill-opacity="0.45" stroke="none"/>
+    <circle cx="58" cy="38" r="2.5" fill="#C9A06E" fill-opacity="0.45" stroke="none" transform="rotate(60,58,72)"/>
+    <circle cx="58" cy="38" r="2.5" fill="#C9A06E" fill-opacity="0.45" stroke="none" transform="rotate(120,58,72)"/>
+    <circle cx="58" cy="38" r="2.5" fill="#C9A06E" fill-opacity="0.45" stroke="none" transform="rotate(180,58,72)"/>
+    <circle cx="58" cy="38" r="2.5" fill="#C9A06E" fill-opacity="0.45" stroke="none" transform="rotate(240,58,72)"/>
+    <circle cx="58" cy="38" r="2.5" fill="#C9A06E" fill-opacity="0.45" stroke="none" transform="rotate(300,58,72)"/>
+  </g>
+  <!-- Saree care label -->
+  <g transform="translate(552,190)">
+    <rect x="0" y="0" width="52" height="28" rx="3" fill="#FDFAF3" stroke="#C9A06E" stroke-width="0.8"/>
+    <text x="26" y="11" font-family="Georgia,serif"    font-size="6.5" fill="#9A7B3A" text-anchor="middle">SeraMay</text>
+    <text x="26" y="21" font-family="Arial,sans-serif" font-size="5.5" fill="#7A5228" text-anchor="middle">Pure Silk</text>
+  </g>
+</g>
+
+<!-- ── BANGLES (3, gold, alongside saree) ── -->
+<g transform="translate(1028,256)" filter="url(#medShadow)">
+  <ellipse cx="72" cy="26"  rx="56" ry="19" fill="none" stroke="url(#bangleSheen)" stroke-width="10"/>
+  <ellipse cx="72" cy="50"  rx="58" ry="19" fill="none" stroke="url(#bangleSheen)" stroke-width="10"/>
+  <ellipse cx="72" cy="74"  rx="54" ry="19" fill="none" stroke="url(#bangleSheen)" stroke-width="10"/>
+  <!-- Shine on top bangle -->
+  <path d="M35 20 Q50 14,65 18" stroke="#F5E8C0" stroke-width="3" fill="none" opacity="0.65" stroke-linecap="round"/>
+  <path d="M35 44 Q50 38,65 42" stroke="#F5E8C0" stroke-width="3" fill="none" opacity="0.55" stroke-linecap="round"/>
+  <path d="M35 68 Q50 62,65 66" stroke="#F5E8C0" stroke-width="3" fill="none" opacity="0.50" stroke-linecap="round"/>
+  <!-- Etched pattern dashes -->
+  <ellipse cx="72" cy="26" rx="56" ry="19" fill="none" stroke="#FAF0D8" stroke-width="1" stroke-dasharray="5,7" opacity="0.38"/>
+  <ellipse cx="72" cy="50" rx="58" ry="19" fill="none" stroke="#FAF0D8" stroke-width="1" stroke-dasharray="5,7" opacity="0.38"/>
+  <ellipse cx="72" cy="74" rx="54" ry="19" fill="none" stroke="#FAF0D8" stroke-width="1" stroke-dasharray="5,7" opacity="0.38"/>
+  <!-- Label -->
+  <text x="72" y="106" font-family="Georgia,serif" font-size="9" fill="#C9A06E" text-anchor="middle" opacity="0.58" font-style="italic">Matching Bangles</text>
+</g>
+
+<!-- ── EARRINGS (teardrop pair) ── -->
+<g transform="translate(1210,256)" filter="url(#lightShadow)">
+  <!-- Earring 1 -->
+  <path d="M14 8 Q22 22,14 40 Q6 22,14 8Z"     fill="url(#goldGrad)"/>
+  <circle cx="14" cy="7" r="6"                   fill="url(#bangleSheen)"/>
+  <circle cx="11" cy="5" r="2"                   fill="#FAF6EE" opacity="0.55"/>
+  <path d="M14 1 Q17-8,14-14"                    stroke="#C9A06E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <!-- Earring 2 -->
+  <path d="M48 8 Q56 22,48 40 Q40 22,48 8Z"     fill="url(#goldGrad)"/>
+  <circle cx="48" cy="7" r="6"                   fill="url(#bangleSheen)"/>
+  <circle cx="45" cy="5" r="2"                   fill="#FAF6EE" opacity="0.55"/>
+  <path d="M48 1 Q51-8,48-14"                    stroke="#C9A06E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <text x="31" y="60" font-family="Georgia,serif" font-size="9" fill="#C9A06E" text-anchor="middle" opacity="0.58" font-style="italic">Earrings</text>
+</g>
+
+<!-- ══════════════════════════════════════════
+     COFFEE MUGS  (bottom-right zone)
+══════════════════════════════════════════ -->
+
+<!-- MUG 1 — White ceramic, "Priya" name print, SeraMay floral design -->
+<g transform="translate(940,340)" filter="url(#shadow)">
+  <!-- Top rim ellipse -->
+  <ellipse cx="84" cy="20" rx="84" ry="20" fill="#D8D4CE"/>
+  <!-- Inner rim dark -->
+  <ellipse cx="84" cy="20" rx="70" ry="14" fill="#1A0902" opacity="0.14"/>
+  <!-- Mug body -->
+  <rect x="0" y="20" width="168" height="224" fill="url(#ceramicGrad)"/>
+  <!-- Bottom ellipse -->
+  <ellipse cx="84" cy="244" rx="84" ry="20" fill="#C8C4BE"/>
+  <!-- Bottom curve shade -->
+  <ellipse cx="84" cy="234" rx="72" ry="13" fill="#D0CCC6" opacity="0.65"/>
+  <!-- GOLD TOP RIM STRIPE -->
+  <path d="M0 20 L168 20" stroke="url(#handleGold)" stroke-width="4" opacity="0.80"/>
+  <path d="M0 33 L168 33" stroke="#D4AA60" stroke-width="1"   opacity="0.35"/>
+  <!-- GOLD BOTTOM STRIPE -->
+  <rect x="0" y="222" width="168" height="22" fill="#2C2318" opacity="0.88"/>
+  <text x="84" y="236" font-family="Arial,sans-serif" font-size="7.5" fill="#C9A06E" text-anchor="middle" letter-spacing="2.5">SERAMAY</text>
+  <!-- HANDLE (gold, right side) -->
+  <path d="M168 58 Q224 58,224 140 Q224 222,168 222" fill="none" stroke="url(#handleGold)" stroke-width="16"/>
+  <path d="M168 58 Q212 60,212 140 Q212 220,168 222" fill="none" stroke="#E8CA82" stroke-width="4" opacity="0.60"/>
+  <!-- ★ CUSTOMER NAME — "Priya" in large gold script -->
+  <text x="84" y="80" font-family="Georgia,serif" font-size="30" fill="#9A7B3A" text-anchor="middle" font-style="italic" opacity="0.82">Priya</text>
+  <!-- Thin gold underline after name -->
+  <path d="M38 88 Q84 94,130 88" stroke="#C9A06E" stroke-width="1.2" fill="none" opacity="0.50"/>
+  <!-- Floral print below name (circular, wraps around mug) -->
+  <g transform="translate(84,155)" fill="none" stroke="#C9A06E" stroke-width="1.2" opacity="0.65">
+    <circle cx="0" cy="0" r="48"/>
+    <circle cx="0" cy="0" r="28"/>
+    <ellipse cx="0" cy="-34" rx="9" ry="17" fill="#C9A06E" fill-opacity="0.12" transform="rotate(0,0,0)"/>
+    <ellipse cx="0" cy="-34" rx="9" ry="17" fill="#C9A06E" fill-opacity="0.09" transform="rotate(60,0,0)"/>
+    <ellipse cx="0" cy="-34" rx="9" ry="17" fill="#C9A06E" fill-opacity="0.12" transform="rotate(120,0,0)"/>
+    <ellipse cx="0" cy="-34" rx="9" ry="17" fill="#C9A06E" fill-opacity="0.09" transform="rotate(180,0,0)"/>
+    <ellipse cx="0" cy="-34" rx="9" ry="17" fill="#C9A06E" fill-opacity="0.12" transform="rotate(240,0,0)"/>
+    <ellipse cx="0" cy="-34" rx="9" ry="17" fill="#C9A06E" fill-opacity="0.09" transform="rotate(300,0,0)"/>
+    <circle cx="0" cy="0" r="9" fill="#C9A06E" fill-opacity="0.22"/>
+  </g>
+  <!-- Ceramic shine overlay -->
+  <ellipse cx="40" cy="110" rx="20" ry="55" fill="#FFFFFF" opacity="0.12"/>
+</g>
+
+<!-- MUG 2 — Cream ceramic, "Ananya" name, geometric diamond print -->
+<g transform="translate(1156,328)" filter="url(#shadow)">
+  <!-- Top rim -->
+  <ellipse cx="78" cy="18" rx="78" ry="18" fill="#C8C0A8"/>
+  <ellipse cx="78" cy="18" rx="64" ry="12" fill="#1A0902" opacity="0.12"/>
+  <!-- Mug body -->
+  <rect x="0" y="18" width="156" height="208" fill="url(#ceramicCream)"/>
+  <!-- Bottom -->
+  <ellipse cx="78" cy="226" rx="78" ry="18" fill="#B8B098"/>
+  <ellipse cx="78" cy="216" rx="66" ry="12" fill="#C4BC9C" opacity="0.60"/>
+  <!-- Gold rim stripe -->
+  <path d="M0 18 L156 18" stroke="#9A7B3A" stroke-width="3.5" opacity="0.75"/>
+  <path d="M0 30 L156 30" stroke="#C9A06E" stroke-width="0.8" opacity="0.30"/>
+  <!-- Dark branding strip -->
+  <rect x="0" y="206" width="156" height="20" fill="#9A7B3A" opacity="0.85"/>
+  <text x="78" y="219" font-family="Arial,sans-serif" font-size="7" fill="#FAF6EE" text-anchor="middle" letter-spacing="2.5">SERAMAY</text>
+  <!-- Handle (darker gold) -->
+  <path d="M156 54 Q206 54,206 130 Q206 206,156 206" fill="none" stroke="#9A7B3A" stroke-width="14"/>
+  <path d="M156 54 Q196 56,196 130 Q196 204,156 206" fill="none" stroke="#C9A06E" stroke-width="4" opacity="0.55"/>
+  <!-- ★ CUSTOMER NAME — "Ananya" -->
+  <text x="78" y="74" font-family="Georgia,serif" font-size="22" fill="#7A5228" text-anchor="middle" font-style="italic" opacity="0.82">Ananya</text>
+  <path d="M30 80 Q78 86,126 80" stroke="#9A7B3A" stroke-width="1" fill="none" opacity="0.42"/>
+  <!-- Geometric diamond pattern print (brand motif) -->
+  <g fill="#C9A06E" fill-opacity="0.16" stroke="#9A7B3A" stroke-width="0.8" opacity="0.55">
+    <polygon points="25,105 53,88 81,105 53,122"/>
+    <polygon points="81,105 109,88 137,105 109,122"/>
+    <polygon points="25,155 53,138 81,155 53,172"/>
+    <polygon points="81,155 109,138 137,155 109,172"/>
+    <polygon points="53,130 81,113 109,130 81,147"/>
+  </g>
+  <!-- Shine overlay -->
+  <ellipse cx="36" cy="105" rx="18" ry="48" fill="#FFFFFF" opacity="0.10"/>
+</g>
+
+<!-- ══════════════════════════════════════════
+     BATH ROBE with PERSONALISED EMBROIDERY  (center-left / bottom)
+══════════════════════════════════════════ -->
+<g transform="translate(326,274)" filter="url(#shadow)">
+
+  <!-- ── ROBE BODY (large flat-lay rectangle) ── -->
+  <rect x="24" y="0" width="326" height="390" rx="14" fill="url(#terrycloth)"/>
+  <!-- Edge stitching -->
+  <rect x="24" y="0" width="326" height="390" rx="14" fill="none" stroke="#DEDAD4" stroke-width="2"/>
+  <!-- Terry texture suggestion (subtle horizontal loops) -->
+  <g stroke="#E8E4DC" stroke-width="0.5" opacity="0.50">
+    <line x1="30"  y1="50"  x2="344" y2="50"/>
+    <line x1="30"  y1="100" x2="344" y2="100"/>
+    <line x1="30"  y1="150" x2="344" y2="150"/>
+    <line x1="30"  y1="200" x2="344" y2="200"/>
+    <line x1="30"  y1="250" x2="344" y2="250"/>
+    <line x1="30"  y1="300" x2="344" y2="300"/>
+    <line x1="30"  y1="350" x2="344" y2="350"/>
+  </g>
+
+  <!-- ── LEFT LAPEL / COLLAR ── -->
+  <path d="M24 0 L24 130 L187 210 L187 0 Z" fill="#FEFCF8"/>
+  <path d="M24 0 L24 130 L187 210 L187 0 Z" fill="none" stroke="#DEDAD4" stroke-width="1.8"/>
+  <!-- Lapel weave lines -->
+  <g stroke="#EEEAE4" stroke-width="0.7" opacity="0.60">
+    <line x1="28"  y1="25"  x2="181" y2="25"/>
+    <line x1="28"  y1="50"  x2="181" y2="50"/>
+    <line x1="28"  y1="75"  x2="170" y2="90"/>
+    <line x1="28"  y1="105" x2="152" y2="130"/>
+    <line x1="28"  y1="135" x2="124" y2="170"/>
+  </g>
+
+  <!-- ── RIGHT LAPEL / COLLAR ── -->
+  <path d="M350 0 L350 130 L187 210 L187 0 Z" fill="#FEFCF8"/>
+  <path d="M350 0 L350 130 L187 210 L187 0 Z" fill="none" stroke="#DEDAD4" stroke-width="1.8"/>
+  <g stroke="#EEEAE4" stroke-width="0.7" opacity="0.60">
+    <line x1="346" y1="25"  x2="193" y2="25"/>
+    <line x1="346" y1="50"  x2="193" y2="50"/>
+    <line x1="346" y1="75"  x2="204" y2="90"/>
+    <line x1="346" y1="105" x2="222" y2="130"/>
+    <line x1="346" y1="135" x2="250" y2="170"/>
+  </g>
+
+  <!-- ── BELT / SASH ── -->
+  <rect x="24" y="204" width="326" height="28" rx="5" fill="#EDE0C4"/>
+  <rect x="24" y="204" width="326" height="28" rx="5" fill="none" stroke="#C9A06E" stroke-width="1"/>
+  <!-- Knot at centre -->
+  <ellipse cx="187" cy="218" rx="28" ry="14" fill="#F5ECD7" stroke="#C9A06E" stroke-width="1"/>
+  <ellipse cx="187" cy="218" rx="14" ry="8"  fill="#EDE0C4" stroke="#C9A06E" stroke-width="0.7"/>
+  <!-- Belt tie tails hanging down -->
+  <path d="M162 230 Q148 252,140 272 Q134 285,136 298"
+        stroke="#EDE0C4" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path d="M162 230 Q148 252,140 272 Q134 285,136 298"
+        stroke="#C9A06E" stroke-width="1" fill="none" opacity="0.40"/>
+  <path d="M212 230 Q226 252,234 272 Q240 285,238 298"
+        stroke="#EDE0C4" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path d="M212 230 Q226 252,234 272 Q240 285,238 298"
+        stroke="#C9A06E" stroke-width="1" fill="none" opacity="0.40"/>
+
+  <!-- ══ PERSONALISED EMBROIDERY — LEFT CHEST ══ -->
+  <!-- Embroidery backing patch -->
+  <rect x="36" y="42" width="118" height="74" rx="8" fill="#FEFCF8" fill-opacity="0.85"/>
+  <!-- Gold stitch border around patch -->
+  <rect x="36" y="42" width="118" height="74" rx="8" fill="none"
+        stroke="#C9A06E" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.65"/>
+
+  <!-- ★ EMBROIDERED CUSTOMER NAME "Ananya" in gold thread script -->
+  <text x="95" y="76"
+        font-family="Georgia,serif" font-size="20"
+        fill="#C9A06E" text-anchor="middle" font-style="italic" opacity="0.95">Ananya</text>
+  <!-- Gold stitch underline -->
+  <path d="M48 82 Q95 88,142 82" stroke="#C9A06E" stroke-width="1.2" fill="none"
+        stroke-dasharray="3,2" opacity="0.60"/>
+
+  <!-- Embroidered mini-rose left of name -->
+  <g transform="translate(42,54)" fill="none" stroke="#C9A06E" stroke-width="0.9" opacity="0.72">
+    <circle cx="8" cy="8" r="7"/>
+    <circle cx="8" cy="8" r="3.5"/>
+    <ellipse cx="8" cy="0" rx="3.5" ry="6" fill="#C9A06E" fill-opacity="0.16" transform="rotate(0,8,8)"/>
+    <ellipse cx="8" cy="0" rx="3.5" ry="6" fill="#C9A06E" fill-opacity="0.12" transform="rotate(90,8,8)"/>
+    <ellipse cx="8" cy="0" rx="3.5" ry="6" fill="#C9A06E" fill-opacity="0.16" transform="rotate(180,8,8)"/>
+    <ellipse cx="8" cy="0" rx="3.5" ry="6" fill="#C9A06E" fill-opacity="0.12" transform="rotate(270,8,8)"/>
+  </g>
+  <!-- Embroidered mini-rose right of name -->
+  <g transform="translate(134,54)" fill="none" stroke="#C9A06E" stroke-width="0.9" opacity="0.72">
+    <circle cx="8" cy="8" r="7"/>
+    <circle cx="8" cy="8" r="3.5"/>
+    <ellipse cx="8" cy="0" rx="3.5" ry="6" fill="#C9A06E" fill-opacity="0.16" transform="rotate(0,8,8)"/>
+    <ellipse cx="8" cy="0" rx="3.5" ry="6" fill="#C9A06E" fill-opacity="0.12" transform="rotate(90,8,8)"/>
+    <ellipse cx="8" cy="0" rx="3.5" ry="6" fill="#C9A06E" fill-opacity="0.16" transform="rotate(180,8,8)"/>
+    <ellipse cx="8" cy="0" rx="3.5" ry="6" fill="#C9A06E" fill-opacity="0.12" transform="rotate(270,8,8)"/>
+  </g>
+  <!-- Tiny embroidered dots row above name -->
+  <g fill="#C9A06E" opacity="0.50">
+    <circle cx="60" cy="50" r="1.8"/><circle cx="68" cy="50" r="1.8"/>
+    <circle cx="76" cy="50" r="1.8"/><circle cx="84" cy="50" r="1.8"/>
+    <circle cx="92" cy="50" r="1.8"/><circle cx="100" cy="50" r="1.8"/>
+    <circle cx="108" cy="50" r="1.8"/><circle cx="116" cy="50" r="1.8"/>
+    <circle cx="124" cy="50" r="1.8"/>
+  </g>
+
+  <!-- SeraMay monogram embroidery (lower right of robe) -->
+  <g transform="translate(254,340)">
+    <text x="56" y="22" font-family="Georgia,serif"    font-size="11" fill="#C9A06E" text-anchor="middle" opacity="0.52" letter-spacing="2">SERAMAY</text>
+    <text x="56" y="36" font-family="Arial,sans-serif" font-size="7"  fill="#9A7B3A" text-anchor="middle" opacity="0.40" letter-spacing="1.5">Wellness &amp; Beauty</text>
+  </g>
+
+  <!-- Robe label tag (hem, left side) -->
+  <g transform="translate(22,356)">
+    <rect x="0" y="0" width="58" height="32" rx="4" fill="#FDFAF3" stroke="#C9A06E" stroke-width="0.8"/>
+    <text x="29" y="13" font-family="Georgia,serif"    font-size="7"   fill="#9A7B3A" text-anchor="middle">SeraMay</text>
+    <text x="29" y="23" font-family="Arial,sans-serif" font-size="5.5" fill="#7A5228" text-anchor="middle">Bathrobe · L</text>
+  </g>
+</g>
+
+<!-- ══════════════════════════════════════════
+     SCATTERED GOLD PETALS & ACCENT ELEMENTS
+══════════════════════════════════════════ -->
+<g opacity="0.68">
+  <ellipse cx="508" cy="308" rx="13" ry="7"  fill="#D4AA60" opacity="0.62" transform="rotate(32,508,308)"/>
+  <ellipse cx="536" cy="292" rx="11" ry="6"  fill="#C9A06E" opacity="0.55" transform="rotate(-16,536,292)"/>
+  <ellipse cx="488" cy="278" rx="12" ry="5"  fill="#E8CA82" opacity="0.48" transform="rotate(47,488,278)"/>
+  <ellipse cx="738" cy="298" rx="11" ry="6"  fill="#D4AA60" opacity="0.55" transform="rotate(-22,738,298)"/>
+  <ellipse cx="762" cy="316" rx="13" ry="7"  fill="#C9A06E" opacity="0.60" transform="rotate(12,762,316)"/>
+  <ellipse cx="784" cy="296" rx="10" ry="5.5" fill="#E8CA82" opacity="0.48" transform="rotate(-38,784,296)"/>
+  <ellipse cx="908" cy="318" rx="12" ry="6"  fill="#D4AA60" opacity="0.55" transform="rotate(20,908,318)"/>
+  <ellipse cx="932" cy="336" rx="11" ry="6"  fill="#C9A06E" opacity="0.60" transform="rotate(-14,932,336)"/>
+  <ellipse cx="334" cy="254" rx="10" ry="5"  fill="#E8CA82" opacity="0.45" transform="rotate(38,334,254)"/>
+  <ellipse cx="312" cy="264" rx="12" ry="6"  fill="#D4AA60" opacity="0.52" transform="rotate(-28,312,264)"/>
+  <ellipse cx="1138" cy="330" rx="10" ry="5.5" fill="#D4AA60" opacity="0.50" transform="rotate(16,1138,330)"/>
+</g>
+
+<!-- ══════════════════════════════════════════
+     BOTANICAL CORNER SPRIGS
+══════════════════════════════════════════ -->
+<!-- Top-left -->
+<g opacity="0.62" transform="translate(36,12)">
+  <path d="M0 90 Q26 63,54 26" stroke="#9A7B3A" stroke-width="2.4" fill="none"/>
+  <ellipse cx="27" cy="64" rx="14" ry="6" fill="#C9A06E" fill-opacity="0.56" stroke="#9A7B3A" stroke-width="0.7" transform="rotate(-32,27,64)"/>
+  <ellipse cx="42" cy="44" rx="11" ry="5" fill="#D4AA60" fill-opacity="0.46" stroke="#9A7B3A" stroke-width="0.7" transform="rotate(-48,42,44)"/>
+  <ellipse cx="14" cy="78" rx="12" ry="5" fill="#C9A06E" fill-opacity="0.46" stroke="#9A7B3A" stroke-width="0.7" transform="rotate(-20,14,78)"/>
+  <circle cx="54" cy="26" r="4.5" fill="#C9A06E" opacity="0.68"/>
+  <circle cx="46" cy="20" r="2.8" fill="#D4AA60" opacity="0.55"/>
+  <circle cx="60" cy="20" r="2"   fill="#D4AA60" opacity="0.45"/>
+</g>
+<!-- Top-right -->
+<g opacity="0.52" transform="translate(1304,12)">
+  <path d="M90 90 Q64 63,36 26" stroke="#9A7B3A" stroke-width="2.4" fill="none"/>
+  <ellipse cx="63" cy="64" rx="14" ry="6" fill="#C9A06E" fill-opacity="0.56" stroke="#9A7B3A" stroke-width="0.7" transform="rotate(32,63,64)"/>
+  <ellipse cx="48" cy="44" rx="11" ry="5" fill="#D4AA60" fill-opacity="0.46" stroke="#9A7B3A" stroke-width="0.7" transform="rotate(48,48,44)"/>
+  <ellipse cx="76" cy="78" rx="12" ry="5" fill="#C9A06E" fill-opacity="0.46" stroke="#9A7B3A" stroke-width="0.7" transform="rotate(20,76,78)"/>
+  <circle cx="36" cy="26" r="4.5" fill="#C9A06E" opacity="0.68"/>
+  <circle cx="44" cy="20" r="2.8" fill="#D4AA60" opacity="0.55"/>
+</g>
+<!-- Bottom-right -->
+<g opacity="0.48" transform="translate(1318,572)">
+  <path d="M70 0 Q46 32,14 72" stroke="#9A7B3A" stroke-width="2.2" fill="none"/>
+  <ellipse cx="46" cy="28" rx="13" ry="5.5" fill="#C9A06E" fill-opacity="0.52" stroke="#9A7B3A" stroke-width="0.7" transform="rotate(30,46,28)"/>
+  <ellipse cx="26" cy="52" rx="10" ry="4.5" fill="#D4AA60" fill-opacity="0.42" stroke="#9A7B3A" stroke-width="0.7" transform="rotate(48,26,52)"/>
+  <circle cx="14" cy="72" r="3.5" fill="#C9A06E" opacity="0.60"/>
+</g>
+<!-- Bottom-left -->
+<g opacity="0.45" transform="translate(26,582)">
+  <path d="M0 72 Q24 44,56 10" stroke="#9A7B3A" stroke-width="2.2" fill="none"/>
+  <ellipse cx="24" cy="50" rx="12" ry="5" fill="#C9A06E" fill-opacity="0.50" stroke="#9A7B3A" stroke-width="0.7" transform="rotate(-30,24,50)"/>
+  <ellipse cx="44" cy="28" rx="10" ry="4" fill="#D4AA60" fill-opacity="0.40" stroke="#9A7B3A" stroke-width="0.7" transform="rotate(-46,44,28)"/>
+  <circle cx="56" cy="10" r="3.5" fill="#C9A06E" opacity="0.58"/>
+</g>
+
+<!-- ══════════════════════════════════════════
+     WARM LAMP GLOW (top-left ambient light)
+══════════════════════════════════════════ -->
+<rect width="1400" height="680" fill="url(#lampGlow)" opacity="0.90"/>
+
+<!-- ══════════════════════════════════════════
+     DEPTH VIGNETTE
+══════════════════════════════════════════ -->
+<rect width="1400" height="680" fill="url(#vignette)"/>
+</svg>
